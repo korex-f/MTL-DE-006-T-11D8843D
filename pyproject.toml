@@ -1,0 +1,17 @@
+[project]
+name = "mtl-de-006-t-11d8843d"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Idris Akorede Ibrahim", email = "idrisakoredeibrahim@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+mtl-de-006-t-11d8843d = "mtl_de_006_t_11d8843d:main"
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
