@@ -1,7 +1,7 @@
 [project]
-name = "mtl-de-006-t-11d8843d"
+name = "uk_road_safety"
 version = "0.1.0"
-description = "Add your description here"
+description = "UK Road Safety Data Platform — ingestion, validation, and analytics pipeline"
 readme = "README.md"
 authors = [
     { name = "Idris Akorede Ibrahim", email = "idrisakoredeibrahim@gmail.com" }
@@ -10,8 +10,45 @@ requires-python = ">=3.12"
 dependencies = []
 
 [project.scripts]
-mtl-de-006-t-11d8843d = "mtl_de_006_t_11d8843d:main"
+uk_road_safety = "uk_road_safety:main"
 
 [build-system]
 requires = ["uv_build>=0.13.12,<0.14.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.7.0",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+extend-exclude = ["data", "dbt"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes (unused imports, undefined names)
+    "I",   # isort (sorted imports)
+    "UP",  # pyupgrade (modern Python syntax)
+    "B",   # flake8-bugbear (common bugs and design issues)
+    "SIM", # flake8-simplify (cleaner logic)
+    "RUF", # Ruff-specific rules
+]
+ignore = [
+  "E501", # line length is handled by ruff format
+]
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S603", "S608", "PT011", "PT018"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = true
